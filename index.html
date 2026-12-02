@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resources</title>
+  <style>
+    body {
+      max-width: 850px;
+      margin: 48px auto;
+      padding: 0 24px;
+      font-family: system-ui, sans-serif;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  </style>
+</head>
+<body>
+  <main id="content">Loading llms.txt...</main> 
+
+  <script>
+    fetch('./llms.txt')
+      .then(response => {
+        if (!response.ok) throw new Error('Could not load llms.txt');
+        return response.text();
+      })
+      .then(content => {
+        document.getElementById('content').textContent = content;
+      })
+      .catch(() => {
+        document.getElementById('content').textContent =
+          'Unable to load llms.txt.';
+      });
+  </script>
+</body>
+</html>
