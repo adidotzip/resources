@@ -1,0 +1,249 @@
+# Project Development Guidelines
+
+## Shared Resources
+
+This repository provides shared assets for adi.rest and adidotzip.me projects:
+
+- `theme.css`: Material 3 Expressive light/dark color and surface tokens.
+- `Fonts/allo/`: Allo variable and oblique font files, stylesheet, and OFL license.
+- `Fonts/gsf/`: Google Sans Flex Rounded static font files and stylesheet.
+- `Icons/`: Material Symbols Rounded variable and static icon files.
+
+Use [`README.md`](README.md) for setup and [`Fonts/fonts.md`](Fonts/fonts.md)
+for the complete font catalog.
+
+Allo can be loaded from jsDelivr:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/adidotzip/resources@main/Fonts/allo/allo.css"
+>
+```
+
+Google Sans Flex Rounded can be loaded with:
+
+```html
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/adidotzip/resources@main/Fonts/gsf/gsf.css"
+>
+```
+
+Preserve font licenses when redistributing assets. Allo is licensed under
+SIL OFL 1.1; Material Symbols Rounded is licensed under Apache 2.0. The
+Google Sans Flex Rounded redistribution license is not included in this
+repository and should be reviewed before commercial use.
+
+## Core Technologies
+
+Use the following technologies and resources as the foundation of the project:
+
+- **Svelte**: Primary frontend framework. Use modern Svelte patterns and reactive state management.
+- **Material 3 Svelte**: https://kendell.dev/m3-svelte/
+- **Noph UI**: https://noph.dev/
+
+### Component Libraries
+
+Use **Kendell's M3 Svelte** as the primary component library and design system.
+
+Use **Noph UI** as a complementary component library for components that are better implemented through Noph. Do not unnecessarily mix the two libraries or duplicate functionality.
+
+Always refer to their documentation before implementing components.
+
+## Design System
+
+### Material 3 Expressive
+
+The entire interface should follow Material 3 Expressive principles.
+
+Prioritise:
+- Clear visual hierarchy.
+- Expressive but controlled shapes.
+- Consistent spacing and sizing.
+- Rounded components and surfaces.
+- Smooth, meaningful transitions.
+- Natural interaction feedback.
+- Accessible contrast and typography.
+- Responsive layouts.
+
+Avoid generic AI-generated website aesthetics, excessive gradients, unnecessary glassmorphism, oversized headings, and decorative elements without purpose.
+
+The interface should feel like a carefully designed, production-ready application.
+
+### Theme and Styling
+
+- Use the existing `theme.css` as the single source of truth for colours, surfaces, typography tokens, and theme configuration.
+- Do not introduce a separate colour palette.
+- Do not override existing theme variables without a clear reason.
+- Support light and dark themes where configured.
+- Use existing CSS variables rather than hardcoding colours.
+- Keep styling consistent across all pages and components.
+
+### Fonts
+
+Use the fonts provided in the project's `font/` or `fonts/` folder.
+
+- Do not import external fonts unnecessarily.
+- Do not replace the existing typography system.
+- Maintain consistent font weights, sizes, and line heights.
+- Use the existing font files throughout the application.
+
+### Icons
+
+Use the icons provided in the project's `icons/` folder.
+
+- Prefer existing project icons over external icon libraries.
+- Maintain consistent icon sizing and alignment.
+- Use Material Symbols Rounded when available.
+- Avoid emoji as substitutes for interface icons.
+- Do not introduce unnecessary icon dependencies.
+
+## Component Usage
+
+### Kendell M3 Svelte
+
+Prefer Kendell's components wherever applicable.
+
+Use its available components, including:
+
+- Buttons
+- Connected Buttons
+- Split Buttons
+- Floating Action Buttons (FAB)
+- Cards
+- Lists
+- Menus
+- Checkboxes
+- Chips
+- Loading indicators
+- Dialogs
+- Navigation components
+- Selection controls
+- Other documented Material 3 components
+
+Use the appropriate component variant for each interaction.
+
+For example:
+- Use FABs for primary contextual actions.
+- Use connected buttons for related actions.
+- Use split buttons when an action has additional options.
+- Use chips for filters, selections, and compact metadata.
+- Use cards to group related information.
+- Use menus for contextual actions.
+- Use lists for structured, repeated content.
+
+Do not recreate components from scratch when an appropriate documented component already exists.
+
+### Noph UI
+
+Use Noph selectively for components and functionality that complement Kendell's library.
+
+Preferred Noph components include:
+- Search
+- Circular Progress
+- Carousel
+- Loading indicators
+- Other useful documented components.
+
+Do not use Noph's global theme or replace the project's existing theme with Noph's styling.
+
+Noph components must visually integrate with the existing Material 3 Expressive design system.
+
+### Progress Indicators
+
+Use Noph's `CircularProgress` for circular progress indicators.
+
+Preferred implementation:
+
+```svelte
+<CircularProgress
+  aria-label="Download progress, wavy"
+  wavy
+  {value}
+/>
+```
+
+Requirements:
+- Prefer the wavy progress indicator.
+- Use determinate progress when a meaningful numeric value is available.
+- Use indeterminate progress when the completion percentage is unknown.
+- Always provide an accessible label.
+- Avoid implementing custom SVG progress indicators when Noph already provides the component.
+
+## Animations and Interactions
+
+Animations should feel smooth, natural, and intentional.
+
+- Follow Material 3 motion principles.
+- Use transitions to communicate state changes.
+- Prefer subtle scale, opacity, and positional transitions.
+- Avoid excessive animation.
+- Keep animations consistent across the application.
+- Respect reduced-motion preferences.
+- Avoid animations that negatively affect performance.
+
+Interactive components should have appropriate hover, focus, pressed, selected, disabled, and loading states.
+
+## Svelte Development
+
+- Use modern Svelte syntax and conventions.
+- Prefer reusable components over duplicated markup.
+- Keep components focused and maintainable.
+- Use reactive state appropriately.
+- Avoid unnecessary stores and dependencies.
+- Use semantic HTML.
+- Ensure keyboard accessibility.
+- Handle loading, empty, success, and error states.
+- Avoid unnecessary DOM manipulation.
+
+## Responsive Design
+
+The application must work across:
+- Desktop
+- Tablets
+- Mobile phones
+
+Use responsive layouts rather than simply shrinking desktop interfaces.
+
+Maintain appropriate touch targets, spacing, and readable typography on smaller screens.
+
+## Code Quality and Performance
+
+- Keep the codebase clean and maintainable.
+- Avoid unnecessary dependencies.
+- Avoid duplicated CSS and component implementations.
+- Lazy-load resources where appropriate.
+- Optimise images and assets.
+- Avoid expensive animations and unnecessary reactive updates.
+- Do not introduce background polling or CRON jobs unless explicitly required.
+- Fix underlying issues rather than applying temporary visual workarounds.
+
+## Development Rules
+
+1. Inspect the existing project structure before making changes.
+2. Check the available theme, fonts, icons, and existing components.
+3. Read the relevant component documentation before implementation.
+4. Reuse existing project conventions.
+5. Do not unnecessarily redesign existing working interfaces.
+6. Do not introduce additional branding, logos, or decorative text without being asked.
+7. Do not replace existing functionality when improving the UI.
+8. Test the application after making changes.
+9. Fix build errors, accessibility issues, and responsive layout problems.
+
+## Final Design Direction
+
+The result should feel like a polished Material 3 Expressive application built with Svelte.
+
+**Component priority:**
+1. Kendell M3 Svelte for the primary interface.
+2. Noph UI for complementary components, especially Search, Circular Progress, and Carousel.
+3. Custom Svelte components only when neither library provides an appropriate solution.
+
+**Styling priority:**
+1. Existing `theme.css`.
+2. Existing project fonts.
+3. Existing project icons.
+4. Component-library styling adapted to the existing theme.
+
+Consistency, usability, performance, and visual quality take priority over adding more components or visual effects.

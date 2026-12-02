@@ -1,0 +1,53 @@
+@import "m3-svelte/etc/styles.css";
+@import "m3-svelte/etc/recommended-styles.css";
+@function --m3-density(--size) {
+  result: var(--size);
+}
+:root {
+  color-scheme: light dark;
+}
+@layer tokens {
+  :root {
+    --m3c-surface: light-dark(#faf4ff, #0e072e);
+    --m3c-surface-container-lowest: light-dark(#fff, #000);
+    --m3c-surface-container-low: light-dark(#f4eeff, #130b37);
+    --m3c-surface-container: light-dark(#ebe5ff, #1a1140);
+    --m3c-surface-container-high: light-dark(#e5deff, #20174a);
+    --m3c-surface-container-highest: light-dark(#e0d8ff, #261d54);
+    --m3c-on-surface: light-dark(#2f2950, #e8e2ff);
+    --m3c-on-surface-variant: light-dark(#5d5680, #ada5d4);
+    --m3c-outline: light-dark(#78719d, #77709c);
+    --m3c-outline-variant: light-dark(#afa7d6, #49436b);
+    --m3c-inverse-surface: light-dark(#0e072e, #fdf8ff);
+    --m3c-inverse-on-surface: light-dark(#9f97c5, #565079);
+    --m3c-primary: light-dark(#3c43e4, #a1a6ff);
+    --m3c-on-primary: light-dark(#f4f1ff, #0300a6);
+    --m3c-primary-container: #9097ff;
+    --m3c-on-primary-container: #020083;
+    --m3c-inverse-primary: light-dark(#7d84ff, #4047e7);
+    --m3c-secondary: light-dark(#5c4bb4, #a291ff);
+    --m3c-on-secondary: light-dark(#f6f0ff, #220076);
+    --m3c-secondary-container: light-dark(#d4cbff, #47349d);
+    --m3c-on-secondary-container: light-dark(#48359e, #d3caff);
+    --m3c-tertiary: light-dark(#953778, #ffa5db);
+    --m3c-on-tertiary: light-dark(#ffeef5, #6f1457);
+    --m3c-tertiary-container: #fd8ed5;
+    --m3c-on-tertiary-container: #62054c;
+    --m3c-error: light-dark(#b41340, #ff6e84);
+    --m3c-on-error: light-dark(#ffefef, #490013);
+    --m3c-error-container: light-dark(#f74b6d, #a70138);
+    --m3c-on-error-container: light-dark(#510017, #ffb2b9);
+    --m3c-shadow: #000;
+    --m3c-scrim: #000;
+    --m3c-on-on-primary: light-dark(#3b43e3, #a1a6ff);
+    --m3c-primary-container-subtle: light-dark(#d0d1ff, #03009f);
+    --m3c-on-primary-container-subtle: light-dark(#252ad2, #9ea3ff);
+    --m3c-secondary-container-subtle: light-dark(#d7ceff, #2b1082);
+    --m3c-on-secondary-container-subtle: light-dark(#4937a0, #ad9eff);
+    --m3c-tertiary-container-subtle: light-dark(#ffc3e4, #580044);
+    --m3c-on-tertiary-container-subtle: light-dark(#7f2465, #f486cc);
+    --m3c-error-container-subtle: light-dark(#ffc6cb, #5f001c);
+    --m3c-on-error-container-subtle: light-dark(#960031, #ff8796);
+  }
+}
+/* use https://kendell.dev/m3-svelte/theme */
