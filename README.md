@@ -81,5 +81,4 @@ through `light-dark()`, and is intended to follow Material 3 Expressive patterns
 - Allo: SIL Open Font License 1.1 ([`Fonts/allo/OFL.txt`](Fonts/allo/OFL.txt)).
 - Material Symbols Rounded: Apache License 2.0
   ([`Icons/LICENSE.txt`](Icons/LICENSE.txt)).
-- Google Sans Flex Rounded: review the asset's redistribution rights before
-  commercial use; no license file is currently included in this repository.
+- Google Sans Flex Rounded -  **[Google](https://fonts.google.com/specimen/Google+Sans+Flex/license?preview.script=Latn)**
